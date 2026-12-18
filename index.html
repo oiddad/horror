@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+    <title>Shadow Manor VR — Horror Explorer</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23120e1a'/%3E%3Ccircle cx='11' cy='14' r='3' fill='%23ff2a4b'/%3E%3Ccircle cx='21' cy='14' r='3' fill='%23ff2a4b'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="danger-vignette"></div>
+    <div id="death-screen" class="hidden">
+      <canvas id="death-canvas"></canvas>
+    </div>
+
+    <div id="overlay">
+      <!-- Top Spooky HUD Bar -->
+      <div id="top-bar">
+        <div class="room-badge">
+          <span class="badge-dot"></span>
+          <span id="room-label">ENTRY FOYER</span>
+        </div>
+
+        <div class="stats-bar">
+          <div class="stat">
+            <span class="stat-label">SPIRIT KEYS</span>
+            <span id="keys-val" class="stat-value">0 / 5</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">LIGHT</span>
+            <span id="light-val" class="stat-value">ON</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">MONSTER</span>
+            <span id="monster-val" class="stat-value">PROWLING</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event Toast Banner -->
+      <div id="toast-banner" class="toast-banner hidden">
+        <div id="toast-title" class="toast-title">SPIRIT KEY FOUND!</div>
+        <div id="toast-desc" class="toast-desc">Explore the manor to find all 5 keys.</div>
+      </div>
+
+      <!-- Launch Panel -->
+      <div id="launch-panel">
+        <div class="title-row">
+          <div>
+            <h1>SHADOW MANOR VR</h1>
+            <p class="subtitle">Explore the haunted manor with your flashlight, find all 5 Spirit Keys &amp; watch out for the monster in the halls.</p>
+          </div>
+          <a href="./inspector.html" class="inspector-link">3D MODEL VIEWER</a>
+        </div>
+
+        <div class="picker-section">
+          <span class="picker-label">MONSTER STYLE (STARTER MODEL):</span>
+          <div id="monster-variant-buttons" class="pill-buttons"></div>
+        </div>
+
+        <div class="mode-row">
+          <label class="mode-toggle">
+            <input type="checkbox" id="chk-observe-mode" />
+            <span><strong>Safe Observe Mode</strong> (Monster won't chase — walk right up to inspect it in VR!)</span>
+          </label>
+        </div>
+
+        <div class="action-row">
+          <button id="btn-enter-vr" class="btn-primary">ENTER VR (QUEST)</button>
+          <button id="btn-play-desktop" class="btn-secondary">EXPLORE ON DESKTOP</button>
+        </div>
+
+        <div class="controls-grid">
+          <div>
+            <strong>Meta Quest VR</strong><br />
+            Left Stick: Walk &bull; Right Stick: Turn<br />
+            Right Hand: Aim Flashlight &bull; Trigger: Toggle Light<br />
+            Grip: Sprint Away
+          </div>
+          <div>
+            <strong>Desktop Preview</strong><br />
+            WASD / Arrows: Walk &bull; Drag Mouse or Q/E: Look<br />
+            F: Flashlight &bull; Shift: Sprint &bull; M: Safe Mode<br />
+            R: Respawn &bull; Esc: Menu
+          </div>
+        </div>
+      </div>
+
+      <div id="play-hint" class="hidden">
+        <span>WASD: Walk &bull; Drag Mouse/Q/E: Look &bull; F: Flashlight &bull; Shift: Sprint &bull; M: Safe Mode &bull; R: Respawn &bull; Esc: Menu</span>
+      </div>
+    </div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>
